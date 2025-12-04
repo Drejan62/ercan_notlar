@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kişisel Notlarım</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: #f5f5f5;
+        }
+
+        .app {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 16px;
+        }
+
+        h1 {
+            font-size: 1.4rem;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 300px;
+            box-sizing: border-box;
+            padding: 10px;
+            font-size: 1rem;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            resize: vertical;
+        }
+
+        button {
+            margin-top: 12px;
+            width: 100%;
+            padding: 10px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background: #007aff;
+            color: white;
+            font-weight: 600;
+        }
+
+        .info {
+            margin-top: 8px;
+            font-size: 0.85rem;
+            color: #555;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <h1>Kişisel Notlarım</h1>
+        <textarea id="note" placeholder="Bugünün notunu buraya yaz..."></textarea>
+        <button id="saveBtn">Kaydet</button>
+        <p class="info">
+            Notların bu cihazda saklanır. Sayfayı kapatsan da notların kaybolmaz.
+        </p>
+    </div>
+
+    <script>
+        const NOTE_KEY = "kisisel_notlar_v1";
+        const noteEl = document.getElementById("note");
+        const saveBtn = document.getElementById("saveBtn");
+
+        // Sayfa açılınca kaydedilmiş notu getir
+        const savedNote = localStorage.getItem(NOTE_KEY);
+        if (savedNote) {
+            noteEl.value = savedNote;
+        }
+
+        // Kaydet butonuna basılınca notu sakla
+        saveBtn.addEventListener("click", () => {
+            localStorage.setItem(NOTE_KEY, noteEl.value);
+            alert("Notun kaydedildi ✅");
+        });
+    </script>
+</body>
+</html>
